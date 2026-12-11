@@ -260,7 +260,7 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="bad"><pre>&quot;Period&quot; cannot be resolved to a valid type identifier</pre></td>
+<td class="bad"><pre>Cannot read properties of undefined (reading &apos;availableTypes&apos;)</pre></td>
 <td class="good"><pre>[
   true
 ]</pre></td>
@@ -291,14 +291,14 @@ pre {
 <td>testPolymorphismAsB</td>
 <td>&quot;(Observation.value as Period).unit&quot;</td>
 <td>invalid</td>
-<td class="mixed"><pre>&quot;Period&quot; cannot be resolved to a valid type identifier</pre></td>
+<td class="mixed"><pre>Cannot read properties of undefined (reading &apos;availableTypes&apos;)</pre></td>
 <td class="mixed"><pre>[]</pre></td>
 </tr>
 <tr>
 <td>testPolymorphismAsBFunction</td>
 <td>&quot;Observation.value.as(Period).start&quot;</td>
 <td>any</td>
-<td class="mixed"><pre>&quot;Period&quot; cannot be resolved to a valid type identifier</pre></td>
+<td class="mixed"><pre>Cannot read properties of undefined (reading &apos;availableTypes&apos;)</pre></td>
 <td class="mixed"><pre>[]</pre></td>
 </tr>
 <tr>
@@ -355,7 +355,6 @@ pre {
 <td>&quot;Patient.children().skip(1)&quot;</td>
 <td>invalid</td>
 <td class="mixed"><pre>[
-  &quot;example&quot;,
   {
     &quot;status&quot;: &quot;generated&quot;,
     &quot;div&quot;: &quot;&lt;div xmlns=\&quot;http://www.w3.org/1999/xhtml\&quot;&gt;&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Name&lt;/td&gt;&lt;td&gt;Peter James \n              &lt;b&gt;Chalmers&lt;/b&gt; (\&quot;Jim\&quot;)\n            &lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Address&lt;/td&gt;&lt;td&gt;534 Erewhon, Pleasantville, Vic, 3999&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Contacts&lt;/td&gt;&lt;td&gt;Home: unknown. Work: (03) 5555 6473&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Id&lt;/td&gt;&lt;td&gt;MRN: 12345 (Acme Healthcare)&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&quot;
@@ -429,14 +428,6 @@ pre {
     }
   },
   &quot;male&quot;,
-  {
-    &quot;extension&quot;: [
-      {
-        &quot;url&quot;: &quot;http://hl7.org/fhir/StructureDefinition/patient-birthTime&quot;,
-        &quot;valueDateTime&quot;: &quot;1974-12-25T14:35:45-05:00&quot;
-      }
-    ]
-  },
   &quot;1974-12-25&quot;,
   false,
   {
@@ -592,7 +583,7 @@ pre {
 <td>testLiteralIntegerNegative1Invalid</td>
 <td>&quot;-1.convertsToInteger()&quot;</td>
 <td>invalid</td>
-<td class="mixed"><pre>Unary - can only be applied to a number or Quantity.</pre></td>
+<td class="mixed"><pre>Unary - can only be applied to a number or Quantity. (at 1:1)</pre></td>
 <td class="mixed"><pre>[
   -1
 ]</pre></td>
@@ -718,7 +709,7 @@ pre {
 <td>testLiteralDecimalNegative01Invalid</td>
 <td>&quot;-0.1.convertsToDecimal()&quot;</td>
 <td>invalid</td>
-<td class="mixed"><pre>Unary - can only be applied to a number or Quantity.</pre></td>
+<td class="mixed"><pre>Unary - can only be applied to a number or Quantity. (at 1:1)</pre></td>
 <td class="mixed"><pre>[
   -1
 ]</pre></td>
@@ -755,8 +746,8 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="bad"><pre>[
-  false
+<td class="good"><pre>[
+  true
 ]</pre></td>
 <td class="good"><pre>[
   true
@@ -768,8 +759,8 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="bad"><pre>[
-  false
+<td class="good"><pre>[
+  true
 ]</pre></td>
 <td class="good"><pre>[
   true
@@ -781,8 +772,8 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="bad"><pre>[
-  false
+<td class="good"><pre>[
+  true
 ]</pre></td>
 <td class="good"><pre>[
   true
@@ -794,7 +785,9 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="bad"><pre>line: 1; column: 5; message: mismatched input &apos;T&apos; expecting &lt;EOF&gt;</pre></td>
+<td class="good"><pre>[
+  true
+]</pre></td>
 <td class="good"><pre>[
   true
 ]</pre></td>
@@ -805,7 +798,9 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="bad"><pre>line: 1; column: 8; message: mismatched input &apos;T&apos; expecting &lt;EOF&gt;</pre></td>
+<td class="good"><pre>[
+  true
+]</pre></td>
 <td class="good"><pre>[
   true
 ]</pre></td>
@@ -816,7 +811,9 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="bad"><pre>line: 1; column: 11; message: mismatched input &apos;T&apos; expecting &lt;EOF&gt;</pre></td>
+<td class="good"><pre>[
+  true
+]</pre></td>
 <td class="good"><pre>[
   true
 ]</pre></td>
@@ -955,10 +952,8 @@ pre {
 <td>testLiteralTimeUTC</td>
 <td>&quot;@T14:34:28Z.is(Time)&quot;</td>
 <td>invalid</td>
-<td class="good"><pre>[
-  true
-]</pre></td>
-<td class="good"><pre>[
+<td class="mixed"><pre>line: 1; column: 10; message: mismatched input &apos;Z&apos; expecting &lt;EOF&gt;</pre></td>
+<td class="mixed"><pre>[
   true
 ]</pre></td>
 </tr>
@@ -966,10 +961,8 @@ pre {
 <td>testLiteralTimeTimezoneOffset</td>
 <td>&quot;@T14:34:28+10:00.is(Time)&quot;</td>
 <td>invalid</td>
-<td class="good"><pre>[
-  true
-]</pre></td>
-<td class="good"><pre>[
+<td class="mixed"><pre>line: 1; column: 13; message: mismatched input &apos;:&apos; expecting &lt;EOF&gt;</pre></td>
+<td class="mixed"><pre>[
   true
 ]</pre></td>
 </tr>
@@ -1943,8 +1936,8 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="bad"><pre>[
-  false
+<td class="good"><pre>[
+  true
 ]</pre></td>
 <td class="good"><pre>[
   true
@@ -2349,7 +2342,9 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="bad"><pre>[]</pre></td>
+<td class="bad"><pre>[
+  false
+]</pre></td>
 <td class="good"><pre>[
   true
 ]</pre></td>
@@ -2692,10 +2687,10 @@ pre {
 <td><pre>[
   1
 ]</pre></td>
-<td class="mixed"><pre>[
-  &quot;1&quot;
+<td class="bad"><pre>[
+  &quot;1.0&quot;
 ]</pre></td>
-<td class="mixed"><pre>[
+<td class="bad"><pre>[
   &quot;1&quot;
 ]</pre></td>
 </tr>
@@ -2900,10 +2895,10 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="good"><pre>[
-  true
+<td class="mixed"><pre>[
+  false
 ]</pre></td>
-<td class="bad"><pre>[
+<td class="mixed"><pre>[
   false
 ]</pre></td>
 </tr>
@@ -2926,7 +2921,9 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="bad"><pre>[]</pre></td>
+<td class="good"><pre>[
+  true
+]</pre></td>
 <td class="bad"><pre>[
   false
 ]</pre></td>
@@ -3848,10 +3845,10 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="mixed"><pre>[
-  false
+<td class="good"><pre>[
+  true
 ]</pre></td>
-<td class="mixed"><pre>[
+<td class="bad"><pre>[
   false
 ]</pre></td>
 </tr>
@@ -5082,7 +5079,9 @@ pre {
 <td><pre>[
   false
 ]</pre></td>
-<td class="bad"><pre>[]</pre></td>
+<td class="good"><pre>[
+  false
+]</pre></td>
 <td class="good"><pre>[
   false
 ]</pre></td>
@@ -5327,7 +5326,9 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="bad"><pre>[]</pre></td>
+<td class="bad"><pre>[
+  false
+]</pre></td>
 <td class="good"><pre>[
   true
 ]</pre></td>
@@ -5364,8 +5365,8 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="bad"><pre>[
-  false
+<td class="good"><pre>[
+  true
 ]</pre></td>
 <td class="good"><pre>[
   true
@@ -5611,8 +5612,8 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="bad"><pre>[
-  false
+<td class="good"><pre>[
+  true
 ]</pre></td>
 <td class="good"><pre>[
   true
@@ -7842,9 +7843,7 @@ pre {
 <td>&quot;(1 | 2 | 3) &amp; &apos;b&apos; = &apos;1,2,3b&apos;&quot;</td>
 <td>invalid</td>
 <td class="mixed"><pre>Unexpected collection[1,2,3]; expected singleton of type String</pre></td>
-<td class="mixed"><pre>[
-  false
-]</pre></td>
+<td class="mixed"><pre>FhirPathError on &quot;(1 | 2 | 3) &amp; &apos;b&apos; = &apos;1,2,3b&apos;&quot;: Error: Expected singleton, but found [{&quot;type&quot;:&quot;integer&quot;,&quot;value&quot;:1},{&quot;type&quot;:&quot;integer&quot;,&quot;value&quot;:2},{&quot;type&quot;:&quot;integer&quot;,&quot;value&quot;:3}]</pre></td>
 </tr>
 <tr>
 <td>testMinus1</td>
@@ -7889,7 +7888,7 @@ pre {
 <td>testMinus4</td>
 <td>&quot;&apos;a&apos;-&apos;b&apos; = &apos;ab&apos;&quot;</td>
 <td>invalid</td>
-<td class="mixed"><pre>Cannot [&quot;a&quot;] - [&quot;b&quot;]</pre></td>
+<td class="mixed"><pre>Cannot convert string to decimal</pre></td>
 <td class="mixed"><pre>[
   false
 ]</pre></td>
@@ -8065,7 +8064,7 @@ pre {
 <td>any</td>
 <td class="mixed"><pre>[]</pre></td>
 <td class="mixed"><pre>[
-  0
+  null
 ]</pre></td>
 </tr>
 <tr>
@@ -8450,7 +8449,7 @@ pre {
 <td>test unary precedence</td>
 <td>&quot;-1.convertsToInteger()&quot;</td>
 <td>invalid</td>
-<td class="mixed"><pre>Unary - can only be applied to a number or Quantity.</pre></td>
+<td class="mixed"><pre>Unary - can only be applied to a number or Quantity. (at 1:1)</pre></td>
 <td class="mixed"><pre>[
   -1
 ]</pre></td>
@@ -8474,9 +8473,7 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="good"><pre>[
-  true
-]</pre></td>
+<td class="bad"><pre>undefined</pre></td>
 <td class="good"><pre>[
   true
 ]</pre></td>
@@ -8487,10 +8484,11 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="good"><pre>[
+<td class="mixed"><pre>[
+  1,
   true
 ]</pre></td>
-<td class="bad"><pre>[
+<td class="mixed"><pre>[
   1,
   true
 ]</pre></td>
@@ -8676,7 +8674,9 @@ pre {
 <td class="good"><pre>[
   true
 ]</pre></td>
-<td class="bad"><pre>FhirPathError on &quot;true is System.Boolean&quot;: TypeError: Cannot read properties of undefined (reading &apos;startsWith&apos;)</pre></td>
+<td class="good"><pre>[
+  true
+]</pre></td>
 </tr>
 <tr>
 <td>testType9</td>
@@ -8710,7 +8710,7 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="bad"><pre>&quot;boolean&quot; cannot be resolved to a valid type identifier</pre></td>
+<td class="bad"><pre>Cannot read properties of undefined (reading &apos;availableTypes&apos;)</pre></td>
 <td class="good"><pre>[
   true
 ]</pre></td>
@@ -8734,7 +8734,7 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="bad"><pre>&quot;FHIR.boolean&quot; cannot be resolved to a valid type identifier</pre></td>
+<td class="bad"><pre>Cannot read properties of undefined (reading &apos;availableTypes&apos;)</pre></td>
 <td class="good"><pre>[
   true
 ]</pre></td>
@@ -8758,8 +8758,8 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="bad"><pre>[
-  false
+<td class="good"><pre>[
+  true
 ]</pre></td>
 <td class="good"><pre>[
   true
@@ -8771,8 +8771,8 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="bad"><pre>[
-  false
+<td class="good"><pre>[
+  true
 ]</pre></td>
 <td class="good"><pre>[
   true
@@ -8784,7 +8784,7 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="bad"><pre>&quot;Patient&quot; cannot be resolved to a valid type identifier</pre></td>
+<td class="bad"><pre>Cannot read properties of undefined (reading &apos;availableTypes&apos;)</pre></td>
 <td class="good"><pre>[
   true
 ]</pre></td>
@@ -8795,7 +8795,7 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="bad"><pre>&quot;FHIR.Patient&quot; cannot be resolved to a valid type identifier</pre></td>
+<td class="bad"><pre>Cannot read properties of undefined (reading &apos;availableTypes&apos;)</pre></td>
 <td class="good"><pre>[
   true
 ]</pre></td>
@@ -8806,7 +8806,7 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="bad"><pre>&quot;FHIR.Patient&quot; cannot be resolved to a valid type identifier</pre></td>
+<td class="bad"><pre>Cannot read properties of undefined (reading &apos;availableTypes&apos;)</pre></td>
 <td class="good"><pre>[
   true
 ]</pre></td>
@@ -8817,7 +8817,7 @@ pre {
 <td><pre>[
   &quot;Patient&quot;
 ]</pre></td>
-<td class="bad"><pre>&quot;Patient&quot; cannot be resolved to a valid type identifier</pre></td>
+<td class="bad"><pre>Cannot read properties of undefined (reading &apos;availableTypes&apos;)</pre></td>
 <td class="good"><pre>[
   &quot;Patient&quot;
 ]</pre></td>
@@ -8828,8 +8828,10 @@ pre {
 <td><pre>[
   &quot;Patient&quot;
 ]</pre></td>
-<td class="bad"><pre>&quot;FHIR.Patient&quot; cannot be resolved to a valid type identifier</pre></td>
-<td class="bad"><pre>[]</pre></td>
+<td class="bad"><pre>Cannot read properties of undefined (reading &apos;availableTypes&apos;)</pre></td>
+<td class="good"><pre>[
+  &quot;Patient&quot;
+]</pre></td>
 </tr>
 <tr>
 <td>testType22</td>
@@ -8848,8 +8850,10 @@ pre {
 <td><pre>[
   &quot;Patient&quot;
 ]</pre></td>
-<td class="bad"><pre>&quot;FHIR.Patient&quot; cannot be resolved to a valid type identifier</pre></td>
-<td class="bad"><pre>[]</pre></td>
+<td class="bad"><pre>Cannot read properties of undefined (reading &apos;availableTypes&apos;)</pre></td>
+<td class="good"><pre>[
+  &quot;Patient&quot;
+]</pre></td>
 </tr>
 <tr>
 <td>testConformsTo</td>
@@ -8857,7 +8861,7 @@ pre {
 <td><pre>[
   true
 ]</pre></td>
-<td class="bad"><pre>Cannot read properties of undefined</pre></td>
+<td class="bad"><pre>Not implemented: conformsTo</pre></td>
 <td class="good"><pre>[
   true
 ]</pre></td>
@@ -8868,7 +8872,7 @@ pre {
 <td><pre>[
   false
 ]</pre></td>
-<td class="bad"><pre>Cannot read properties of undefined</pre></td>
+<td class="bad"><pre>Not implemented: conformsTo</pre></td>
 <td class="good"><pre>[
   false
 ]</pre></td>
@@ -8877,12 +8881,12 @@ pre {
 <td>testConformsTo</td>
 <td>&quot;conformsTo(&apos;http://trash&apos;)&quot;</td>
 <td>invalid</td>
-<td class="mixed"><pre>Cannot read properties of undefined</pre></td>
+<td class="mixed"><pre>Not implemented: conformsTo</pre></td>
 <td class="mixed"><pre>FhirPathError on &quot;conformsTo(&apos;http://trash&apos;)&quot;: Error: Expected a StructureDefinition URL</pre></td>
 </tr>
-<tr><td></td><td></td><td>Good</td><td>585</td><td>612</td></tr>
-<tr><td></td><td></td><td>Mixed</td><td>45</td><td>45</td></tr>
-<tr><td></td><td></td><td>Bad</td><td>55</td><td>28</td></tr>
+<tr><td></td><td></td><td>Good</td><td>594</td><td>613</td></tr>
+<tr><td></td><td></td><td>Mixed</td><td>47</td><td>47</td></tr>
+<tr><td></td><td></td><td>Bad</td><td>44</td><td>25</td></tr>
 </tbody
 </table
 </body
